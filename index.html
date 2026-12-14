@@ -167,6 +167,15 @@ section.block .sub{color:var(--muted);margin:0 0 18px;line-height:1.65}
 .joinform .hint{color:var(--muted);font-size:.9rem;line-height:1.65;margin:0 0 6px}
 .joinform label{display:block;font-weight:800;margin:13px 0 5px}
 .joinform input,.joinform select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink)}
+
+/* ===== Subscription plans / individual sellers ===== */
+.subform{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px;box-shadow:var(--shadow-sm)}
+.subform h3{margin:0 0 4px;font-size:1.15rem;font-weight:900}
+.subform .hint{color:var(--muted);line-height:1.65;margin:0 0 6px}
+.subform label{display:block;font-weight:800;margin:13px 0 5px}
+.subform input,.subform select,.subform textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink)}
+.rules{margin:0;padding-inline-start:20px;line-height:2;color:var(--muted)}
+.emptybox{background:var(--surface);border:1.5px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;color:var(--muted);line-height:1.8;margin-top:14px}
 footer{color:var(--muted);text-align:center;padding:30px 16px 44px;line-height:1.9;font-size:.93rem}
 footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);font-size:1.05rem}
 
@@ -306,7 +315,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
         <li>زبائن يصلون إليك بلا إعلانات مدفوعة</li>
         <li>طلبات منظمة: المنتج والسعر في رسالة واحدة</li>
         <li>أنت تحدد الأسعار وتؤكد كل طلب بنفسك</li>
-        <li>الإدراج في الشهر الأول للتجربة</li>
+        <li>النشر بعد موافقة إدارة السوق</li>
       </ul>
     </div>
     <form class="joinform" id="joinForm">
@@ -332,6 +341,37 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       </div>
     </form>
   </div>
+
+
+  <section class="block" id="individuals">
+    <h2>بائعون أفراد</h2>
+    <p class="sub">تبيع منتجاً وليس لك محل؟ تستطيع النشر في السوق كبائع فرد، بشروط تحفظ ثقة الزبائن:</p>
+    <ul class="rules">
+      <li>ترسل اسمك ورقم واتسابك ومكان التسليم في عين بوسيف، وصور منتجاتك وأسعارها.</li>
+      <li>حتى 3 منتجات مجاناً في البداية.</li>
+      <li>يظهر في بطاقة منتجك أنك بائع فرد لا محل.</li>
+      <li>الدفع عند الاستلام، والتسليم بالاتفاق مع الزبون.</li>
+      <li>من يبيع منتجاً وهمياً أو تكثر شكاوى الزبائن منه يُحذف من السوق فوراً.</li>
+    </ul>
+    <div class="emptybox">👤 لا يوجد بائعون أفراد بعد.<br>كن أول بائع فرد ينشر منتجاته في سوق عين بوسيف.</div>
+    <form class="subform" id="indForm">
+      <h3>انضم كبائع فرد</h3>
+      <p class="hint">املأ بياناتك، وسنجهّز لك رسالة جاهزة ترسلها لإدارة السوق عبر واتساب للموافقة قبل النشر.</p>
+      <label for="iName">الاسم</label>
+      <input id="iName" placeholder="مثال: محمد" autocomplete="name">
+      <label for="iPhone">رقم واتساب</label>
+      <input id="iPhone" inputmode="tel" placeholder="05 / 06 / 07 …" autocomplete="tel">
+      <label for="iLoc">مكان التسليم في عين بوسيف</label>
+      <input id="iLoc" placeholder="مثال: وسط البلدية، قرب السوق البلدي">
+      <label for="iProducts">المنتجات التي تريد بيعها (حتى 3 مجاناً)</label>
+      <textarea id="iProducts" rows="3" placeholder="مثال: عسل حر 1 كغ — 3,500 دج"></textarea>
+      <div class="msg" id="indMsg" hidden></div>
+      <div class="rowbtns">
+        <button type="submit" class="primary">جهّز رسالة الانضمام</button>
+        <button type="button" class="ghost" id="indCopy" hidden>نسخ الرسالة</button>
+      </div>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -603,6 +643,24 @@ byId('joinForm').addEventListener('submit',function(e){
   copyText(m.textContent,'نُسخت رسالة الانضمام ✓ أرسلها لإدارة السوق');
 });
 byId('joinCopy').onclick=function(){ copyText(byId('joinMsg').textContent,'نُسخت رسالة الانضمام ✓'); };
+
+
+/* Individual sellers */
+byId('indForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var lines=['السلام عليكم، أنا بائع فرد في عين بوسيف وليس لي محل، وأريد نشر منتجاتي في سوق عين بوسيف كبائع فرد.',
+    'الاسم: '+(byId('iName').value.trim()||'(الاسم)'),
+    'رقم واتساب: '+(byId('iPhone').value.trim()||'(رقم الواتساب)'),
+    'مكان التسليم في عين بوسيف: '+(byId('iLoc').value.trim()||'(مكان التسليم)')];
+  var prods=byId('iProducts').value.trim();
+  if(prods) lines.push('المنتجات: '+prods);
+  lines.push('أرسل صور المنتجات وأسعارها للموافقة قبل النشر، وأقبل أن يظهر في بطاقتي أني بائع فرد لا محل، والدفع عند الاستلام.');
+  var m=byId('indMsg'); m.hidden=false; m.textContent=lines.join('\n');
+  byId('indCopy').hidden=false;
+  copyText(m.textContent,'نُسخت رسالة الانضمام ✓ أرسلها لإدارة السوق عبر واتساب');
+});
+byId('indCopy').onclick=function(){ copyText(byId('indMsg').textContent,'نُسخت رسالة الانضمام ✓'); };
+
 
 document.querySelectorAll('[data-close]').forEach(function(b){
   b.onclick=function(){ b.closest('.modal').classList.remove('open'); };
