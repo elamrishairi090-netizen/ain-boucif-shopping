@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ain Boucif Shopping">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-icon2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20261214-icon2">
+<link rel="apple-touch-icon" href="icon-180.png?v=20261214-icon2">
 <title>Ain Boucif Shopping</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,25 +345,18 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
   <section class="block" id="individuals">
     <h2>بائعون أفراد</h2>
-    <p class="sub">تبيع منتجاً وليس لك محل؟ تستطيع النشر في السوق كبائع فرد، بشروط تحفظ ثقة الزبائن:</p>
-    <ul class="rules">
-      <li>ترسل اسمك ورقم واتسابك ومكان التسليم في عين بوسيف، وصور منتجاتك وأسعارها.</li>
-      <li>حتى 3 منتجات مجاناً في البداية.</li>
-      <li>يظهر في بطاقة منتجك أنك بائع فرد لا محل.</li>
-      <li>الدفع عند الاستلام، والتسليم بالاتفاق مع الزبون.</li>
-      <li>من يبيع منتجاً وهمياً أو تكثر شكاوى الزبائن منه يُحذف من السوق فوراً.</li>
-    </ul>
+    <p class="sub">تبيع منتجاً وليس لك محل؟ تستطيع النشر في السوق كبائع فرد.</p>
     <div class="emptybox">👤 لا يوجد بائعون أفراد بعد.<br>كن أول بائع فرد ينشر منتجاته في سوق عين بوسيف.</div>
     <form class="subform" id="indForm">
       <h3>انضم كبائع فرد</h3>
-      <p class="hint">املأ بياناتك، وسنجهّز لك رسالة جاهزة ترسلها لإدارة السوق عبر واتساب للموافقة قبل النشر.</p>
+      <p class="hint">املأ بياناتك، وسنجهّز لك رسالة جاهزة ترسلها لإدارة السوق عبر واتساب.</p>
       <label for="iName">الاسم</label>
       <input id="iName" placeholder="مثال: محمد" autocomplete="name">
       <label for="iPhone">رقم واتساب</label>
       <input id="iPhone" inputmode="tel" placeholder="05 / 06 / 07 …" autocomplete="tel">
       <label for="iLoc">مكان التسليم في عين بوسيف</label>
       <input id="iLoc" placeholder="مثال: وسط البلدية، قرب السوق البلدي">
-      <label for="iProducts">المنتجات التي تريد بيعها (حتى 3 مجاناً)</label>
+      <label for="iProducts">المنتجات التي تريد بيعها</label>
       <textarea id="iProducts" rows="3" placeholder="مثال: عسل حر 1 كغ — 3,500 دج"></textarea>
       <div class="msg" id="indMsg" hidden></div>
       <div class="rowbtns">
