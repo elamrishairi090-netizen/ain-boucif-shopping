@@ -703,7 +703,7 @@ function loadMyProducts(){
         byId('prodCancel').hidden = false;
         byId('productFormTitle').scrollIntoView({behavior:'smooth', block:'start'});
       };
-      var del = document.createElement('button');
+    var del = document.createElement('button');
       del.type = 'button'; del.className = 'mini danger'; del.textContent = 'حذف';
       del.onclick = function(){
         if(!window.confirm('حذف هذا المنتج نهائياً؟')) return;
@@ -905,6 +905,10 @@ function renderAdminSellers(){
       if(s.status === 'suspended') acts.appendChild(actionButton('إعادة تفعيل الحساب','go',function(){ adminAction('/api/admin/sellers/' + encodeURIComponent(s.id) + '/status','approved'); }));
       acts.appendChild(actionButton('تفعيل/تجديد اشتراك 30 يوم','go',function(){ api('/api/admin/sellers/' + encodeURIComponent(s.id) + '/subscription',{method:'PUT',json:{action:'activate'}}).then(function(d){ dashMessage(d.message); loadAdminLists(); loadRealCatalog(); }).catch(function(err){ dashMessage(err.message,true); }); }));
       if(s.subscriptionUntil) acts.appendChild(actionButton('إلغاء الاشتراك','',function(){ api('/api/admin/sellers/' + encodeURIComponent(s.id) + '/subscription',{method:'PUT',json:{action:'cancel'}}).then(function(d){ dashMessage(d.message); loadAdminLists(); loadRealCatalog(); }).catch(function(err){ dashMessage(err.message,true); }); }));
+      if(s.role !== 'admin') acts.appendChild(actionButton('🔑 إعادة تعيين كلمة السر','',function(){
+        if(!confirm('إعادة تعيين كلمة سر هذا البائع؟')) return;
+        api('/api/admin/sellers/'+encodeURIComponent(s.id)+'/reset-password', {method:'POST', body:JSON.stringify({})}).then(function(d){ alert(d.message + '\nأرسلها للبائع ليدخل بها ثم يغيّرها من إعداداته.'); }).catch(function(e){ alert(e.message); });
+      }));
       acts.appendChild(actionButton('حذف الحساب','danger',function(){ adminDelete('/api/admin/sellers/' + encodeURIComponent(s.id),'حساب ' + s.shopName); }));
     }
     row.appendChild(nm); row.appendChild(meta);
