@@ -886,14 +886,14 @@ function renderAdminSellers(){
   var all = window.__adminSellers || [];
   var counts = {all: all.length, active: all.filter(function(s){return s.status!=='suspended' && s.role!=='admin' && (!SETTINGS.subscriptionEnabled || (s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date()));}).length, nosub: all.filter(function(s){return s.status!=='suspended' && s.role!=='admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date());}).length, suspended: all.filter(function(s){return s.status==='suspended';}).length};
   var labels = {all:'كل الحسابات', active:'حسابات جارية', nosub:'حسابات غير مشتركة', suspended:'حسابات موقفة'};
-  document.querySelectorAll('[data-stab]').forEach(function(b){ var k=b.getAttribute('data-stab'); b.textContent = labels[k] + ' (' + counts[k] + ')'; b.hidden = (k==='nosub' && !SETTINGS.subscriptionEnabled); });
+  document.querySelectorAll('[data-stab]').forEach(function(b){ var k=b.getAttribute('data-stab'); b.textContent = labels[k] + ' (' + counts[k] + ')'; b.hidden = (k==='nosub' && !(SETTINGS.subscriptionEnabled || (byId('subEnabled') && byId('subEnabled').checked))); });
   box.innerHTML = '';
   if(!list.length){ box.textContent = 'لا حسابات في هذه القائمة.'; return; }
   list.forEach(function(s){
     var row = document.createElement('div'); row.className = 'adminrow';
     var nm = document.createElement('div'); nm.className = 'nm';
     nm.textContent = s.shopName + ' '; nm.appendChild(statusPill(s.status));
-    if(s.role !== 'admin' && SETTINGS.subscriptionEnabled){
+    if(s.role !== 'admin' && (SETTINGS.subscriptionEnabled || (byId('subEnabled') && byId('subEnabled').checked))){
       var sub = document.createElement('span');
       var activeSub = s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date();
       sub.textContent = activeSub ? '✅ مشترك' : '⬜ غير مشترك';
@@ -1278,3 +1278,6 @@ document.addEventListener('click', function(e){
   var t = e.target.closest ? e.target.closest('[data-dashtab]') : null;
   if(t) showDashTab(t.getAttribute('data-dashtab'));
 });
+
+var __subBox = document.getElementById('subEnabled');
+if(__subBox) __subBox.addEventListener('change', function(){ if(window.__adminSellers) renderAdminSellers(window.__adminSellers); });
