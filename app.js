@@ -879,6 +879,10 @@ function renderAdminSellers(){
     }
     return true;
   });
+  var all = window.__adminSellers || [];
+  var counts = {all: all.length, active: all.filter(function(s){return s.status!=='suspended';}).length, nosub: all.filter(function(s){return s.role!=='admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date());}).length, suspended: all.filter(function(s){return s.status==='suspended';}).length};
+  var labels = {all:'كل الحسابات', active:'حسابات جارية', nosub:'حسابات غير مشتركة', suspended:'حسابات موقفة'};
+  document.querySelectorAll('[data-stab]').forEach(function(b){ var k=b.getAttribute('data-stab'); b.textContent = labels[k] + ' (' + counts[k] + ')'; });
   box.innerHTML = '';
   if(!list.length){ box.textContent = 'لا حسابات في هذه القائمة.'; return; }
   list.forEach(function(s){
