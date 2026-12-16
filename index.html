@@ -91,7 +91,7 @@ header.top{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,va
 .openbar{background:var(--amber-soft);border-bottom:2px solid var(--amber);color:var(--amber-ink)}
 .openbar-in{padding:16px 0 18px;display:flex;flex-direction:column;gap:11px}
 .openbar p{margin:0;line-height:1.7;font-weight:700;font-size:1rem}
-.openchrome{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--green2);color:#fff;text-decoration:none;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.18rem;border-radius:16px;padding:17px 20px;box-shadow:0 8px 22px rgba(10,60,35,.3);min-height:58px}
+.openchrome{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;text-decoration:none;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.18rem;border-radius:16px;padding:17px 20px;box-shadow:0 8px 22px rgba(10,60,35,.3);min-height:58px}
 .openchrome:active{transform:translateY(1px)}
 .openbar-alt{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .openbar-alt button{border:1.5px solid var(--amber);background:var(--surface);color:var(--amber-ink);border-radius:13px;font-weight:900;padding:12px 8px;font-size:.98rem}
@@ -736,7 +736,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797427919"></script>
+<script src="app.js?v=1797429602"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
