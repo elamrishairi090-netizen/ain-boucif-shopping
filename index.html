@@ -580,6 +580,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       <button type="button" class="mini" data-dashtab="add">➕ إضافة منتج</button>
       <button type="button" class="mini" data-dashtab="profile">🏪 بياناتي</button>
       <button type="button" class="mini" data-dashtab="sub">💳 الاشتراك</button>
+      <button type="button" class="mini" data-dashtab="settings">⚙️ الإعدادات</button>
       <button type="button" class="mini" data-dashtab="admin" id="dashTabAdmin" hidden>🛡️ إدارة السوق</button>
     </div>
 
@@ -708,8 +709,11 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       </form>
     </section>
 
-    <section class="dashsec" data-dashsec="profile" hidden>
-      <h4>كلمة السر والحساب</h4>
+    <section class="dashsec" data-dashsec="settings" hidden>
+      <h4>⚙️ إعدادات الحساب</h4>
+      <div id="settingsInfo" class="sub2"></div>
+      <p class="sub2">لتغيير رقم الهاتف أو اسم المحل/الصفحة: عدّلهما في تبويب «بياناتي» واحفظ، فيتغيّر اسم دخولك مع رقمك الجديد. اسم مستخدم الإدارة ثابت لا يتغيّر.</p>
+      <h4 style="margin-top:14px">كلمة السر والحساب</h4>
       <form class="acctform" id="passwordForm">
         <div class="formgrid">
           <div>
@@ -732,7 +736,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797421053"></script>
+<script src="app.js?v=1797421139"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}

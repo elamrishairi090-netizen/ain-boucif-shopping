@@ -644,6 +644,8 @@ function fillProfile(){
 }
 
 function openDashboard(){
+  var si = byId('settingsInfo');
+  if(si && currentUser) si.textContent = 'اسم المستخدم: ' + currentUser.username + ' — رقم الهاتف/واتساب: ' + (currentUser.whatsapp || 'غير مدخل') + ' — اسم المحل/الصفحة: ' + currentUser.shopName;
   var at = byId('dashTabAdmin'); if(at) at.hidden = !(currentUser && currentUser.role === 'admin');
   showDashTab(currentUser && currentUser.role === 'admin' ? 'admin' : 'myproducts');
   if(!currentUser){ openAuth('login'); return; }
