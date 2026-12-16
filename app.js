@@ -246,6 +246,7 @@ function showOrder(items){
       a.href='https://wa.me/'+g.whatsapp+'?text='+encodeURIComponent(orderLines(g.items));
       a.target='_blank'; a.rel='noopener';
       a.textContent='💬 إرسال طلب '+g.shop+' عبر واتساب';
+      a.onclick=function(){ try{ fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'ain-boucif-shopping'},body:JSON.stringify({items:g.items.map(function(x){return {id:x.p.id,qty:x.qty};})}),keepalive:true}); }catch(e){} };
       actions.appendChild(a);
     });
   } else {
@@ -643,7 +644,7 @@ function fillProfile(){
 function openDashboard(){
   var si = byId('settingsInfo');
   if(si && currentUser) si.textContent = 'اسم المستخدم: ' + currentUser.username + ' — رقم الهاتف/واتساب: ' + (currentUser.whatsapp || 'غير مدخل') + ' — اسم المحل/الصفحة: ' + currentUser.shopName;
-  var at = byId('dashTabAdmin'); if(at) at.hidden = !(currentUser && currentUser.role === 'admin');
+  var at = byId('dashTabAdmin'); if(at) at.hidden = !(currentUser && currentUser.role === 'admin'); var st = byId('dashTabSales'); if(st) st.hidden = !(currentUser && currentUser.role === 'admin');
   showDashTab(currentUser && currentUser.role === 'admin' ? 'admin' : 'myproducts');
   if(!currentUser){ openAuth('login'); return; }
   byId('dashModal').classList.add('open');
@@ -1277,8 +1278,22 @@ function showDashTab(k){
 }
 document.addEventListener('click', function(e){
   var t = e.target.closest ? e.target.closest('[data-dashtab]') : null;
-  if(t) showDashTab(t.getAttribute('data-dashtab'));
+  if(t){ showDashTab(t.getAttribute('data-dashtab')); if(t.getAttribute('data-dashtab')==='sales') loadSales(); }
 });
 
 var __subBox = document.getElementById('subEnabled');
 if(__subBox) __subBox.addEventListener('change', function(){ if(window.__adminSellers) renderAdminSellers(window.__adminSellers); });
+
+function loadSales(){
+  var box = byId('salesBox'); if(!box) return;
+  box.textContent = 'جارٍ الحساب…';
+  api('/api/admin/sales').then(function(d){
+    function line(t,x){ return '<p><b>'+t+':</b> '+x.orders+' طلب — '+x.qty+' قطعة — '+fmt(x.amount)+'</p>'; }
+    var html = line('اليوم',d.today)+line('هذا الشهر',d.month)+line('الإجمالي',d.total);
+    html += '<h4 style="margin-top:14px">حسب المنتج</h4>';
+    html += d.byProduct.length ? d.byProduct.map(function(r){ return '<p>'+r.name+' ('+r.shop+'): '+r.orders+' طلب — '+fmt(r.amount)+'</p>'; }).join('') : '<p>لا طلبات بعد.</p>';
+    html += '<h4 style="margin-top:14px">حسب البائع</h4>';
+    html += d.bySeller.length ? d.bySeller.map(function(r){ return '<p>'+r.shop+': '+r.orders+' طلب — '+fmt(r.amount)+'</p>'; }).join('') : '<p>لا طلبات بعد.</p>';
+    box.innerHTML = html;
+  }).catch(function(e){ box.textContent = e.message; });
+}

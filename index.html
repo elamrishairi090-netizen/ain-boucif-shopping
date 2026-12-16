@@ -582,6 +582,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       <button type="button" class="mini" data-dashtab="sub">💳 الاشتراك</button>
       <button type="button" class="mini" data-dashtab="settings">⚙️ الإعدادات</button>
       <button type="button" class="mini" data-dashtab="admin" id="dashTabAdmin" hidden>🛡️ إدارة السوق</button>
+      <button type="button" class="mini" data-dashtab="sales" id="dashTabSales" hidden>📊 المبيعات</button>
     </div>
 
     <section class="dashsec" id="adminPanel" data-dashsec="admin" hidden>
@@ -668,6 +669,10 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
         </div>
       </form>
       </section>
+    <section class="dashsec" data-dashsec="sales" hidden>
+      <h4>📊 مبيعات السوق (طلبات واتساب)</h4>
+      <div id="salesBox" class="sub2"></div>
+    </section>
     <section class="dashsec" data-dashsec="myproducts">
       <h4>📦 منتجاتي</h4>
       <div id="myProducts"></div>
@@ -736,7 +741,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797430733"></script>
+<script src="app.js?v=1797431907"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
