@@ -598,6 +598,13 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
         <p class="sub2" id="subState"></p>
       </div>
       <h4 style="margin-top:16px">حسابات البائعين</h4>
+      <input id="sellerSearch" type="search" placeholder="ابحث برقم الهاتف أو اسم البائع أو اسم المحل" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;margin-bottom:8px">
+      <div id="sellerTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button type="button" class="mini go" data-stab="all">كل الحسابات</button>
+        <button type="button" class="mini" data-stab="active">حسابات جارية</button>
+        <button type="button" class="mini" data-stab="nosub">حسابات غير مشتركة</button>
+        <button type="button" class="mini" data-stab="suspended">حسابات موقفة</button>
+      </div>
       <div id="adminSellers"></div>
       <h4 style="margin-top:16px">كل المنتجات المنشورة</h4>
       <div id="adminProducts"></div>
@@ -708,7 +715,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797384913"></script>
+<script src="app.js?v=1797419786"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}

@@ -864,6 +864,50 @@ function actionButton(label, className, onclick){
   b.onclick = onclick;
   return b;
 }
+
+var sellerTab = 'all';
+function renderAdminSellers(){
+  var box = byId('adminSellers'); if(!box) return;
+  var q = ((byId('sellerSearch')||{}).value || '').trim().toLowerCase();
+  var list = (window.__adminSellers || []).filter(function(s){
+    if(sellerTab === 'active' && s.status === 'suspended') return false;
+    if(sellerTab === 'suspended' && s.status !== 'suspended') return false;
+    if(sellerTab === 'nosub' && (s.role === 'admin' || (s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date()))) return false;
+    if(q){
+      var hay = ((s.username||'') + ' ' + (s.shopName||'') + ' ' + (s.whatsapp||'') + ' ' + (s.displayName||'')).toLowerCase();
+      if(hay.indexOf(q) === -1 && hay.replace(/\D/g,'').indexOf(q.replace(/\D/g,'')) === -1) return false;
+    }
+    return true;
+  });
+  box.innerHTML = '';
+  if(!list.length){ box.textContent = 'لا حسابات في هذه القائمة.'; return; }
+  list.forEach(function(s){
+    var row = document.createElement('div'); row.className = 'adminrow';
+    var nm = document.createElement('div'); nm.className = 'nm';
+    nm.textContent = s.shopName + ' '; nm.appendChild(statusPill(s.status));
+    var meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = '@' + s.username + ' — ' + (s.role === 'admin' ? 'إدارة' : (s.sellerType === 'individual' ? 'بائع فرد' : 'محل')) + ' — 📍 ' + s.location + (s.whatsapp ? ' — واتساب ' + s.whatsapp : '') + ' — ' + s.productCount + ' منتج' + (s.role === 'admin' ? '' : (s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date() ? ' — اشتراكه حتى ' + new Date(s.subscriptionUntil).toLocaleDateString('ar-DZ') : ' — غير مشترك'));
+    var acts = document.createElement('div'); acts.className = 'acts';
+    if(s.role !== 'admin'){
+      if(s.status !== 'suspended') acts.appendChild(actionButton('إيقاف الحساب','danger',function(){ adminAction('/api/admin/sellers/' + encodeURIComponent(s.id) + '/status','suspended'); }));
+      if(s.status === 'suspended') acts.appendChild(actionButton('إعادة تفعيل الحساب','go',function(){ adminAction('/api/admin/sellers/' + encodeURIComponent(s.id) + '/status','approved'); }));
+      acts.appendChild(actionButton('تفعيل/تجديد اشتراك 30 يوم','go',function(){ api('/api/admin/sellers/' + encodeURIComponent(s.id) + '/subscription',{method:'PUT',json:{action:'activate'}}).then(function(d){ dashMessage(d.message); loadAdminLists(); loadRealCatalog(); }).catch(function(err){ dashMessage(err.message,true); }); }));
+      if(s.subscriptionUntil) acts.appendChild(actionButton('إلغاء الاشتراك','',function(){ api('/api/admin/sellers/' + encodeURIComponent(s.id) + '/subscription',{method:'PUT',json:{action:'cancel'}}).then(function(d){ dashMessage(d.message); loadAdminLists(); loadRealCatalog(); }).catch(function(err){ dashMessage(err.message,true); }); }));
+      acts.appendChild(actionButton('حذف الحساب','danger',function(){ adminDelete('/api/admin/sellers/' + encodeURIComponent(s.id),'حساب ' + s.shopName); }));
+    }
+    row.appendChild(nm); row.appendChild(meta);
+    if(acts.children.length) row.appendChild(acts);
+    box.appendChild(row);
+  });
+}
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'sellerSearch') renderAdminSellers(); });
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-stab]') : null;
+  if(!t) return;
+  sellerTab = t.getAttribute('data-stab');
+  document.querySelectorAll('[data-stab]').forEach(function(b){ b.className = 'mini' + (b === t ? ' go' : ''); });
+  renderAdminSellers();
+});
 function loadAdminLists(){
   if(!currentUser || currentUser.role !== 'admin') return;
   api('/api/admin/stats').then(function(s){
@@ -874,6 +918,9 @@ function loadAdminLists(){
       'حسابات بائعين: ' + s.sellers + ' — منتجات منشورة: ' + s.products + '.';
   }).catch(function(){});
   api('/api/admin/sellers').then(function(data){
+    window.__adminSellers = data.sellers; renderAdminSellers();
+  }).catch(function(err){ dashMessage(err.message, true); });
+  if(false) api('/api/admin/sellers').then(function(data){
     var box = byId('adminSellers');
     box.innerHTML = '';
     if(!data.sellers.length){
