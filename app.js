@@ -397,7 +397,7 @@ function openSave(){
    directly, and only when neither is possible does it show the
    shortest add-to-home-screen steps. It never navigates anywhere by
    itself, so it can never land on a blank page. */
-if(platform()==='android' && !isInstalled()){
+if(!isInstalled()){
   byId('openBar').hidden = false;
 }
 byId('shareBtn').onclick = shareMarketLink;
