@@ -879,7 +879,7 @@ function renderAdminSellers(){
     if(sellerTab === 'nosub' && !(s.status !== 'suspended' && s.role !== 'admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date()))) return false;
     if(q){
       var hay = ((s.username||'') + ' ' + (s.shopName||'') + ' ' + (s.whatsapp||'') + ' ' + (s.displayName||'')).toLowerCase();
-      if(hay.indexOf(q) === -1 && hay.replace(/\D/g,'').indexOf(q.replace(/\D/g,'')) === -1) return false;
+      var qd = q.replace(/\D/g,''); if(hay.indexOf(q) === -1 && !(qd && hay.replace(/\D/g,'').indexOf(qd) !== -1)) return false;
     }
     return true;
   });
