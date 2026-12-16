@@ -512,8 +512,11 @@ byId('adminBell').onclick = function(){
   if('Notification' in window && Notification.permission === 'default'){
     Notification.requestPermission().catch(function(){});
   }
-  localStorage.setItem('abs_bell_seen', String(Math.max(0, lastPending)));
-  var b = byId('bellCount'); b.hidden = true;
+  var b = byId('bellCount'); b.hidden = true; b.textContent = '0';
+  Promise.all([api('/api/admin/products').catch(function(){return{products:[]};}),api('/api/admin/sellers').catch(function(){return{sellers:[]};})]).then(function(res){
+    var total=(res[0].products||[]).length+Math.max(0,(res[1].sellers||[]).length-1);
+    lastPending=total; localStorage.setItem('abs_bell_seen', String(total));
+  });
   openDashboard();
 };
 setInterval(function(){ checkPending(false); }, 45000);
