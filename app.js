@@ -870,9 +870,9 @@ function renderAdminSellers(){
   var box = byId('adminSellers'); if(!box) return;
   var q = ((byId('sellerSearch')||{}).value || '').trim().toLowerCase();
   var list = (window.__adminSellers || []).filter(function(s){
-    if(sellerTab === 'active' && s.status === 'suspended') return false;
+    if(sellerTab === 'active' && !(s.status !== 'suspended' && s.role !== 'admin' && s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date())) return false;
     if(sellerTab === 'suspended' && s.status !== 'suspended') return false;
-    if(sellerTab === 'nosub' && (s.role === 'admin' || (s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date()))) return false;
+    if(sellerTab === 'nosub' && !(s.status !== 'suspended' && s.role !== 'admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date()))) return false;
     if(q){
       var hay = ((s.username||'') + ' ' + (s.shopName||'') + ' ' + (s.whatsapp||'') + ' ' + (s.displayName||'')).toLowerCase();
       if(hay.indexOf(q) === -1 && hay.replace(/\D/g,'').indexOf(q.replace(/\D/g,'')) === -1) return false;
@@ -880,7 +880,7 @@ function renderAdminSellers(){
     return true;
   });
   var all = window.__adminSellers || [];
-  var counts = {all: all.length, active: all.filter(function(s){return s.status!=='suspended';}).length, nosub: all.filter(function(s){return s.role!=='admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date());}).length, suspended: all.filter(function(s){return s.status==='suspended';}).length};
+  var counts = {all: all.length, active: all.filter(function(s){return s.status!=='suspended' && s.role!=='admin' && s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date();}).length, nosub: all.filter(function(s){return s.status!=='suspended' && s.role!=='admin' && !(s.subscriptionUntil && new Date(s.subscriptionUntil)>new Date());}).length, suspended: all.filter(function(s){return s.status==='suspended';}).length};
   var labels = {all:'كل الحسابات', active:'حسابات جارية', nosub:'حسابات غير مشتركة', suspended:'حسابات موقفة'};
   document.querySelectorAll('[data-stab]').forEach(function(b){ var k=b.getAttribute('data-stab'); b.textContent = labels[k] + ' (' + counts[k] + ')'; });
   box.innerHTML = '';
