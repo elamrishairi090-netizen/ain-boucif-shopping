@@ -893,7 +893,7 @@ function renderAdminSellers(){
     var row = document.createElement('div'); row.className = 'adminrow';
     var nm = document.createElement('div'); nm.className = 'nm';
     nm.textContent = s.shopName + ' '; nm.appendChild(statusPill(s.status));
-    if(s.role !== 'admin'){
+    if(s.role !== 'admin' && SETTINGS.subscriptionEnabled){
       var sub = document.createElement('span');
       var activeSub = s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date();
       sub.textContent = activeSub ? '✅ مشترك' : '⬜ غير مشترك';
