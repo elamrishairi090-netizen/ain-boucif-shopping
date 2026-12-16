@@ -644,6 +644,8 @@ function fillProfile(){
 }
 
 function openDashboard(){
+  var at = byId('dashTabAdmin'); if(at) at.hidden = !(currentUser && currentUser.role === 'admin');
+  showDashTab(currentUser && currentUser.role === 'admin' ? 'admin' : 'myproducts');
   if(!currentUser){ openAuth('login'); return; }
   byId('dashModal').classList.add('open');
   byId('adminPanel').hidden = currentUser.role !== 'admin';
@@ -697,7 +699,7 @@ function loadMyProducts(){
         byId('prodOldPrice').value = p.oldPrice || '';
         byId('prodDesc').value = p.description || '';
         byId('prodImage').value = '';
-        byId('productFormTitle').textContent = '✏️ تعديل منتج';
+        byId('productFormTitle').textContent = '✏️ تعديل منتج'; showDashTab('add');
         byId('prodSubmit').textContent = 'حفظ التعديل';
         byId('prodCancel').hidden = false;
         byId('productFormTitle').scrollIntoView({behavior:'smooth', block:'start'});
@@ -1251,4 +1253,19 @@ document.addEventListener('click', function(e){
   document.querySelectorAll('[data-admintab]').forEach(function(b){ b.className = 'mini' + (b === t ? ' go' : ''); });
   byId('adminSellersSec').hidden = k !== 'sellers';
   byId('adminProductsSec').hidden = k !== 'products';
+});
+
+function showDashTab(k){
+  document.querySelectorAll('[data-dashtab]').forEach(function(b){ b.className = 'mini' + (b.getAttribute('data-dashtab') === k ? ' go' : ''); });
+  document.querySelectorAll('[data-dashsec]').forEach(function(s){
+    var key = s.getAttribute('data-dashsec');
+    if(key === 'admin'){ s.hidden = !(k === 'admin' || k === 'sub') || !(currentUser && currentUser.role === 'admin'); }
+    else s.hidden = key !== k;
+  });
+  var banner = byId('subBanner');
+  if(banner && k === 'sub' && !(currentUser && currentUser.role === 'admin')) banner.hidden = false;
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-dashtab]') : null;
+  if(t) showDashTab(t.getAttribute('data-dashtab'));
 });

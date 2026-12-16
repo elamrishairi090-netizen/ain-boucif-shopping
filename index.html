@@ -575,8 +575,15 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
     <div class="okbox" id="dashNotice" hidden></div>
     <div class="errbox" id="dashError" hidden></div>
     <div class="demo-note" id="subBanner" hidden style="margin:12px 0"></div>
+    <div id="dashTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+      <button type="button" class="mini go" data-dashtab="myproducts">📦 منتجاتي</button>
+      <button type="button" class="mini" data-dashtab="add">➕ إضافة منتج</button>
+      <button type="button" class="mini" data-dashtab="profile">🏪 بياناتي</button>
+      <button type="button" class="mini" data-dashtab="sub">💳 الاشتراك</button>
+      <button type="button" class="mini" data-dashtab="admin" id="dashTabAdmin" hidden>🛡️ إدارة السوق</button>
+    </div>
 
-    <section class="dashsec" id="adminPanel" hidden>
+    <section class="dashsec" id="adminPanel" data-dashsec="admin" hidden>
       <h4>🛡️ إدارة السوق</h4>
       <p class="sub2">الحسابات والمنتجات تُنشر مباشرة بلا مراجعة. راقب الجديد من هنا، واحذف أي منتج أو حساب مخالف، خاصة المخدرات والأدوية المهلوسة.</p>
       <button type="button" class="mini go" id="adminRefresh">تحديث القوائم</button>
@@ -618,7 +625,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       </div>
     </section>
 
-    <section class="dashsec">
+    <section class="dashsec" data-dashsec="add" hidden>
       <h4 id="productFormTitle">➕ إضافة منتج</h4>
       <p class="sub2">المنتج الجديد أو المعدّل يظهر للزبائن مباشرة. الممنوع فقط: المخدرات والأدوية المهلوسة.</p>
       <form class="acctform" id="productForm">
@@ -659,11 +666,13 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
           <button type="button" class="ghost" id="prodCancel" hidden>إلغاء التعديل</button>
         </div>
       </form>
-      <h4 style="margin-top:18px">منتجاتي</h4>
+      </section>
+    <section class="dashsec" data-dashsec="myproducts">
+      <h4>📦 منتجاتي</h4>
       <div id="myProducts"></div>
     </section>
 
-    <section class="dashsec">
+    <section class="dashsec" data-dashsec="profile" hidden>
       <h4>بيانات المحل أو البائع</h4>
       <p class="sub2">تستطيع تغيير بياناتك في أي وقت، وتظهر للزبائن مباشرة.</p>
       <form class="acctform" id="profileForm">
@@ -699,7 +708,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
       </form>
     </section>
 
-    <section class="dashsec">
+    <section class="dashsec" data-dashsec="profile" hidden>
       <h4>كلمة السر والحساب</h4>
       <form class="acctform" id="passwordForm">
         <div class="formgrid">
@@ -723,7 +732,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797420586"></script>
+<script src="app.js?v=1797421053"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
