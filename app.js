@@ -893,6 +893,13 @@ function renderAdminSellers(){
     var row = document.createElement('div'); row.className = 'adminrow';
     var nm = document.createElement('div'); nm.className = 'nm';
     nm.textContent = s.shopName + ' '; nm.appendChild(statusPill(s.status));
+    if(s.role !== 'admin'){
+      var sub = document.createElement('span');
+      var activeSub = s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date();
+      sub.textContent = activeSub ? '✅ مشترك' : '⬜ غير مشترك';
+      sub.style.cssText = 'margin-inline-start:6px;padding:2px 8px;border-radius:20px;font-size:.8rem;font-weight:900;background:' + (activeSub ? '#dcfce7;color:#166534' : '#f3f4f6;color:#6b7280');
+      nm.appendChild(sub);
+    }
     var meta = document.createElement('div'); meta.className = 'meta';
     meta.textContent = '@' + s.username + ' — ' + (s.role === 'admin' ? 'إدارة' : (s.sellerType === 'individual' ? 'بائع فرد' : 'محل')) + ' — 📍 ' + s.location + (s.whatsapp ? ' — واتساب ' + s.whatsapp : '') + ' — ' + s.productCount + ' منتج' + (s.role === 'admin' ? '' : (s.subscriptionUntil && new Date(s.subscriptionUntil) > new Date() ? ' — اشتراكه حتى ' + new Date(s.subscriptionUntil).toLocaleDateString('ar-DZ') : ' — غير مشترك'));
     var acts = document.createElement('div'); acts.className = 'acts';
