@@ -597,6 +597,11 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
         </div>
         <p class="sub2" id="subState"></p>
       </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button type="button" class="mini go" data-admintab="sellers">👥 الحسابات</button>
+        <button type="button" class="mini" data-admintab="products">📦 المنتجات</button>
+      </div>
+      <div id="adminSellersSec">
       <h4 style="margin-top:16px">حسابات البائعين</h4>
       <input id="sellerSearch" type="search" placeholder="ابحث برقم الهاتف أو اسم البائع أو اسم المحل" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;margin-bottom:8px">
       <div id="sellerTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
@@ -606,8 +611,11 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
         <button type="button" class="mini" data-stab="suspended">حسابات موقفة</button>
       </div>
       <div id="adminSellers"></div>
+      </div>
+      <div id="adminProductsSec" hidden>
       <h4 style="margin-top:16px">كل المنتجات المنشورة</h4>
       <div id="adminProducts"></div>
+      </div>
     </section>
 
     <section class="dashsec">
@@ -715,7 +723,7 @@ footer .fname{font-family:'Cairo',sans-serif;font-weight:900;color:var(--ink);fo
 
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=1797420359"></script>
+<script src="app.js?v=1797420586"></script>
 <script>
 var inFB=/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
 if(!inFB && "serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}

@@ -1243,3 +1243,12 @@ document.querySelectorAll('input[type="password"]').forEach(function(inp){
   };
   wrap.appendChild(eye);
 });
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-admintab]') : null;
+  if(!t) return;
+  var k = t.getAttribute('data-admintab');
+  document.querySelectorAll('[data-admintab]').forEach(function(b){ b.className = 'mini' + (b === t ? ' go' : ''); });
+  byId('adminSellersSec').hidden = k !== 'sellers';
+  byId('adminProductsSec').hidden = k !== 'products';
+});
