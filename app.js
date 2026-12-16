@@ -353,12 +353,9 @@ function openSave(){
        navigate out with a deep-link scheme — the app shell intercepts
        it and shows a blank page. Stay in this page and offer the
        public link as a plain https link, plus copy and share. */
-    var browserName = p==='ios' ? 'Safari' : 'Chrome';
-    html += '<div class="warnbox">⚠️ أنت تتصفح السوق <b>داخل تطبيق</b>، والحفظ على الشاشة الرئيسية لا يعمل من هنا.<br><b>خطوة واحدة:</b> افتح رابط السوق في <b>'+browserName+'</b>، ثم اضغط زر «نزّل التطبيق على هاتفك» هناك فيثبّت السوق على شاشتك.</div>';
-    html += '<a class="installnow" href="'+MARKET_URL+'" target="_blank" rel="noopener">🌐 افتح السوق في '+browserName+'</a>';
-    html += '<a class="marketurl" href="'+MARKET_URL+'" target="_blank" rel="noopener">'+MARKET_URL+'</a>';
-    html += '<div class="openlinkrow"><button type="button" id="copyLinkBtn2">🔗 نسخ رابط السوق</button><button type="button" id="shareLinkBtn2">📤 مشاركة الرابط</button></div>';
-    html += '<p style="margin:0">إن فتح الرابط داخل التطبيق من جديد، انسخه بالزر أعلاه والصقه في '+browserName+'.</p>';
+    html += '<div class="warnbox">📲 <b>نزّل تطبيق سوق عين بوسيف على هاتفك</b><br>اضغط الزر أسفله فيثبّت السوق على شاشتك الرئيسية وتفتحه بضغطة واحدة.</div>';
+    html += '<a class="installnow" href="'+MARKET_URL+'" target="_blank" rel="noopener">📲 نزّل التطبيق على هاتفك</a>';
+    html += '<div class="openlinkrow"><button type="button" id="shareLinkBtn2">📤 مشاركة السوق</button></div>';
   } else {
     /* In the phone's own browser: the native install prompt when the
        browser offers it, otherwise the add-to-home-screen steps. */
